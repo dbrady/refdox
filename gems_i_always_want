@@ -7,6 +7,9 @@
 # already negligible performance increase here.) Also, TIL that when I see an
 # oddity in the compile logs, I would like to know which gem that oddity is
 # coming from.
+require "shellwords"
+
+# BEGIN GEM LIST
 gem_list = %w(
     clipboard
     coderay
@@ -36,13 +39,22 @@ gem_list = %w(
     thin
     typhoeus
     webrick
-)
+) # END GEM LIST
 
-puts "\033[96;40m>> Installing the gems I always want...\033[96;0m"
-gem_list.each do |gem|
+
+if __FILE__ == $0
+  if ARGV.include?("-q") || ARGV.include?("--quick")
+    puts "\033[96;40m>> Installing the gems I always want, all in one go...\033[96;0m"
+    command = "awk '/END GEM LIST/{exit} f; /BEGIN GEM LIST/{getline; f=1}' #{__FILE__.shellescape} | xargs gem install"
+    puts "\033[36m#{command}\033[0m"
+    exec command
+  end
+  puts "\033[96;40m>> Installing the gems I always want...\033[96;0m"
+  gem_list.each do |gem|
     puts "\033[1;37;44m  #{gem.ljust(40)}\033[96;0m"
     command = "gem install #{gem}"
     puts "\033[36m#{command}\033[0m"
     system command
     puts
+  end
 end
