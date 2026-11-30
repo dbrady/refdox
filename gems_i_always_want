@@ -23,6 +23,8 @@ gem_list = %w(
     figlet
     irb
     json
+    kramdown
+    kramdown-parser-gfm
     lolcat
     nokogiri
     nyan
@@ -43,18 +45,19 @@ gem_list = %w(
 
 
 if __FILE__ == $0
-  if ARGV.include?("-q") || ARGV.include?("--quick")
+  if ARGV.include?("--full") || ARGV.include?("-f")
+    puts "\033[96;40m>> Installing the gems I always want...\033[96;0m"
+    gem_list.each do |gem|
+      puts "\033[1;37;44m  #{gem.ljust(40)}\033[96;0m"
+      command = "gem install #{gem}"
+      puts "\033[36m#{command}\033[0m"
+      system command
+      puts
+    end
+  else
     puts "\033[96;40m>> Installing the gems I always want, all in one go...\033[96;0m"
     command = "awk '/END GEM LIST/{exit} f; /BEGIN GEM LIST/{getline; f=1}' #{__FILE__.shellescape} | xargs gem install"
     puts "\033[36m#{command}\033[0m"
-    exec command
-  end
-  puts "\033[96;40m>> Installing the gems I always want...\033[96;0m"
-  gem_list.each do |gem|
-    puts "\033[1;37;44m  #{gem.ljust(40)}\033[96;0m"
-    command = "gem install #{gem}"
-    puts "\033[36m#{command}\033[0m"
     system command
-    puts
   end
 end
