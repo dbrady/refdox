@@ -105,7 +105,7 @@ git clone git@github.com:dbrady/refdox.git
 
 * Visit https://rvm.io to get latest rvm
 * rvm install ruby, rvm use ruby-??? --default
-* `(cd ~/Documents/refdox && bash gems_i_always_want)` - As of March 2023, thin
+* `~/bin/gems_i_always_want` (moved to the bin repo; it is ruby now) - As of March 2023, thin
   does not install. Probably a ruby-3 problem but could also be an M1
   problem. It's ok, I never use thin directly but rather as an automagic
   fallback for webrick.

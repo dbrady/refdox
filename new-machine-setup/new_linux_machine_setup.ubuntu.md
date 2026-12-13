@@ -62,7 +62,7 @@ to just run `gpg` instead.)
 
 $ source .rvm/scripts/rvm
 $ rvm install ruby-3.4.9 # or latest
-$ ~/Documents/refdox/gems_i_always_want
+$ ~/bin/gems_i_always_want   # moved to the bin repo
 
 ### Python, Node, et al
 
