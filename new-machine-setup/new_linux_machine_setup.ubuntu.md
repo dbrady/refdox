@@ -52,17 +52,17 @@ $ sudo apt install emacs
 
 ## Development, Finally
 
-$ mkdir -p ~/devel
-$ (cd ~/devel && git clone git@github.com:dbrady/scrapbin.git && git clone git@github.com:dbrady/cadaver.git)
+$ mkdir -p ~/devel/ai
+$ (cd ~/devel && git clone git@github.com:dbrady/scrapbin.git && cd ~/devel/ai && git clone git@github.com:dbrady/cadaver.git)
 
 ### Ruby
 
---> go to https://rvm.io and follow along. (Note: they say gpg2. Just run `gpg`
-instead.)
+--> go to https://rvm.io and follow along. (Note: they say gpg2. I always have
+to just run `gpg` instead.)
 
 $ source .rvm/scripts/rvm
-$ rvm install ruby-3.4.9
-$ ruby ~/Documents/refdox/gems_i_always_want
+$ rvm install ruby-3.4.9 # or latest
+$ ~/Documents/refdox/gems_i_always_want
 
 ### Python, Node, et al
 
