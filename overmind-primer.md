@@ -1,19 +1,22 @@
 # Overmind Primer
 
-## TL;DR: start it, check it, fix it
+## TL;DR: start it, check it, fix it, watch it
 
 ```bash
-start services                          # from ~: all of services + more, in this iTerm. Ctrl-C stops them all.
-start server                            # in merchant_portal (work window 5 does it): MP on 3000, then tails the log
-cd ~/acima/devel && overmind status     # every service: running or dead
-cd ~/acima/devel && overmind connect    # one window per service: C-j n / C-j p to cycle, C-j d to leave
-cd ~/acima/devel/application_management_system && git pull && bundle   # fix a dead one in any normal shell...
-cd ~/acima/devel && overmind restart ams                              # ...then restart just that one
+start services                             # from ~: all of services + more, in this iTerm. Ctrl-C stops them all.
+start server                               # in merchant_portal (work window 5 does it): MP on 3000, then tails the log
+cd ~/acima/devel && overmind start         # every service: start them all up (start services from home dir does this)
+cd ~/acima/devel && overmind status        # every service: running or dead
+cd ~/acima/devel && overmind connect       # one window per service: C-j n / C-j p to cycle, C-j d to leave
+cd ~/acima/devel && overmind restart ams   # ...then restart just that one
 ```
 
 Retired: `mux start services`, `mux start more`, and `start server` inside a
 service's own directory (it would fight overmind's copy for the port). Inside
 one of your own tmux panes, double the prefix: `C-j C-j n`, `C-j C-j d`.
+
+Careful: Ctrl-C in a connected window kills that service; detach with `C-j d`.
+A bare `overmind stop` stops every service, and an unknown name does nothing.
 
 ## What overmind is
 
